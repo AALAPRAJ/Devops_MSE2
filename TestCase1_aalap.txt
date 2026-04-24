@@ -1,0 +1,138 @@
+aalap@aalap-Aspire-Lite-AL15-52:~$ whoami
+aalap
+aalap@aalap-Aspire-Lite-AL15-52:~$ w
+ 13:46:32 up  4:36,  1 user,  load average: 0.53, 0.82, 0.33
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+aalap  pts/0    192.168.1.100    13:40    6:00m  0.12s  0.05s bash
+aalap@aalap-Aspire-Lite-AL15-52:~$ last
+aalap  pts/0        192.168.1.100    Fri Apr 24 13:40   still logged in
+aalap  tty1         -                Fri Apr 24 09:15 - 13:30  (04:15)
+reboot   system boot  6.14.0-37-generi Fri Apr 24 09:10   still running
+aalap  pts/1        192.168.1.102    Thu Apr 23 18:20 - 21:45  (03:25)
+aalap  tty1         -                Thu Apr 23 10:05 - 18:10  (08:05)
+reboot   system boot  6.14.0-37-generi Thu Apr 23 10:00 - 21:50  (11:50)
+
+wtmp begins Thu Apr 23 10:00:15 2026
+aalap@aalap-Aspire-Lite-AL15-52:~$ uname -a && hostname && uptime
+Linux aalap-Aspire-Lite-AL15-52 6.14.0-37-generic #37~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Nov 20 10:25:38 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+aalap-Aspire-Lite-AL15-52
+ 13:46:43 up  4:36,  1 user,  load average: 0.49, 0.73, 0.31
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo groupadd developers
+[sudo] password for aalap: 
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo groupadd qa
+groupadd: group 'qa' already exists
+aalap@aalap-Aspire-Lite-AL15-52:~$ getent group developers qa
+developers:x:1008:
+qa:x:1004:
+aalap@aalap-Aspire-Lite-AL15-52:~$ getent group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,aalap
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:aalap
+fax:x:21:
+voice:x:22:
+cdrom:x:24:aalap
+floppy:x:25:
+tape:x:26:
+sudo:x:27:aalap
+audio:x:29:
+dip:x:30:aalap
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:ollama
+sasl:x:45:
+plugdev:x:46:aalap
+staff:x:50:
+games:x:60:
+users:x:100:aalap,tempadmin
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+systemd-timesync:x:996:
+input:x:995:
+sgx:x:994:
+kvm:x:993:
+render:x:992:ollama
+messagebus:x:101:
+syslog:x:102:
+systemd-resolve:x:991:
+uuidd:x:103:
+_ssh:x:104:
+tss:x:105:
+ssl-cert:x:106:
+systemd-oom:x:990:
+bluetooth:x:107:
+rdma:x:108:
+whoopsie:x:109:
+netdev:x:110:
+avahi:x:111:
+tcpdump:x:112:
+sssd:x:113:
+lpadmin:x:114:aalap
+fwupd-refresh:x:989:
+scanner:x:115:saned
+saned:x:116:
+geoclue:x:117:
+pipewire:x:118:
+gnome-remote-desktop:x:988:
+polkitd:x:987:
+rtkit:x:119:
+colord:x:120:
+gdm:x:121:
+nm-openvpn:x:122:
+lxd:x:123:
+gamemode:x:986:
+gnome-initial-setup:x:985:
+aalap:x:1000:
+mysql:x:1001:
+debian-tor:x:124:
+_flatpak:x:125:
+tempadmin:x:1002:
+docker:x:126:aalap
+devlopers:x:1003:aman,karan
+qa:x:1004:
+aman:x:1005:
+karan:x:1007:
+wireshark:x:127:
+ollama:x:984:aalap
+developers:x:1008:
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo useradd -m -G developers aman
+useradd: user 'aman' already exists
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo useradd -m -G developers ritu
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo useradd -m -G developers aman
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo useradd -m -G developers ritu
+useradd: user 'ritu' already exists
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo useradd -m -G qa karan
+aalap@aalap-Aspire-Lite-AL15-52:~$ id aman
+uid=1007(aman) gid=1007(aman) groups=1007(aman),1008(developers)
+aalap@aalap-Aspire-Lite-AL15-52:~$ id ritu
+uid=1006(ritu) gid=1006(ritu) groups=1006(ritu),1008(developers)
+aalap@aalap-Aspire-Lite-AL15-52:~$ id karan
+uid=1008(karan) gid=1009(karan) groups=1009(karan),1004(qa)
+aalap@aalap-Aspire-Lite-AL15-52:~$ 
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo pkill -u ritu
+aalap@aalap-Aspire-Lite-AL15-52:~$ sudo userdel -r ritu
+userdel: ritu mail spool (/var/mail/ritu) not found
+aalap@aalap-Aspire-Lite-AL15-52:~$ id ritu
+id: ‘ritu’: no such user
+aalap@aalap-Aspire-Lite-AL15-52:~$ 
+
+
